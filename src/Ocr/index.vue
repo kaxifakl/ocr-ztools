@@ -256,6 +256,7 @@ watch(
   height: 100vh;
   display: flex;
   flex-direction: column;
+  user-select: none;
 }
 
 .ocr-toolbar {
@@ -344,6 +345,7 @@ watch(
   line-height: 1.6;
   text-align: left;
   align-self: flex-start;
+  user-select: text;
 }
 
 .ocr-placeholder {
