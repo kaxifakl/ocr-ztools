@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import Hello from './Hello/index.vue'
-import Read from './Read/index.vue'
-import Write from './Write/index.vue'
+import Ocr from './Ocr/index.vue'
 
 const route = ref('')
 const enterAction = ref<any>({})
@@ -19,7 +17,5 @@ onMounted(() => {
 </script>
 
 <template>
-  <Hello v-if="route === 'hello'" :enter-action="enterAction" />
-  <Read v-if="route === 'read'" :enter-action="enterAction" />
-  <Write v-if="route === 'write'" :enter-action="enterAction" />
+  <Ocr v-if="route === 'ocr'" :enter-action="enterAction" />
 </template>

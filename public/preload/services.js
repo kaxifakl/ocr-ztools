@@ -1,19 +1,15 @@
 const fs = require('node:fs')
 const path = require('node:path')
 
-// 通过 window 对象向渲染进程注入 nodejs 能力
 window.services = {
-  // 读文件
   readFile(file) {
     return fs.readFileSync(file, { encoding: 'utf-8' })
   },
-  // 文本写入到下载目录
   writeTextFile(text) {
     const filePath = path.join(window.ztools.getPath('downloads'), Date.now().toString() + '.txt')
     fs.writeFileSync(filePath, text, { encoding: 'utf-8' })
     return filePath
   },
-  // 图片写入到下载目录
   writeImageFile(base64Url) {
     const matchs = /^data:image\/([a-z]{1,20});base64,/i.exec(base64Url)
     if (!matchs) return
@@ -23,5 +19,26 @@ window.services = {
     )
     fs.writeFileSync(filePath, base64Url.substring(matchs[0].length), { encoding: 'base64' })
     return filePath
+  },
+  readFileAsBase64(filePath) {
+    const ext = path.extname(filePath).toLowerCase().substring(1)
+    const mimeMap = {
+      png: 'image/png',
+      jpg: 'image/jpeg',
+      jpeg: 'image/jpeg',
+      gif: 'image/gif',
+      bmp: 'image/bmp',
+      webp: 'image/webp',
+      tiff: 'image/tiff',
+      tif: 'image/tiff'
+    }
+    const mime = mimeMap[ext] || 'image/png'
+    const buffer = fs.readFileSync(filePath)
+    const base64 = buffer.toString('base64')
+    return 'data:' + mime + ';base64,' + base64
+  },
+  readFileAsRawBase64(filePath) {
+    const buffer = fs.readFileSync(filePath)
+    return buffer.toString('base64')
   }
 }
