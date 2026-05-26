@@ -25,6 +25,15 @@ const isImageFile = (filePath: string) => {
   return imageExtensions.includes(ext)
 }
 
+const customFetch: typeof fetch = async (input, init) => {
+  const url = typeof input === 'string' ? input : input instanceof Request ? input.url : String(input)
+  const arrayBuffer = await window.services.fetchUrl(url)
+  return new Response(arrayBuffer, {
+    status: 200,
+    headers: { 'Content-Type': 'application/octet-stream' }
+  })
+}
+
 const getPaddleOcrInstance = async (): Promise<PaddleOcrInstance> => {
   if (paddleOcrInstance) return paddleOcrInstance
   if (paddleOcrInitializing) return paddleOcrInitializing
@@ -32,16 +41,19 @@ const getPaddleOcrInstance = async (): Promise<PaddleOcrInstance> => {
   paddleOcrInitializing = PaddleOCR.create({
     lang: 'ch',
     ocrVersion: 'PP-OCRv5',
-    worker: true,
+    worker: false,
+    fetch: customFetch,
+    initialize: false,
     ortOptions: {
       backend: 'auto'
     }
-  }).then(instance => {
+  }).then(async instance => {
+    ;(instance as any).ensureServedFromHttp = () => {}
+    await instance.initialize()
     paddleOcrInstance = instance
     return instance
-  }).catch(err => {
+  }).finally(() => {
     paddleOcrInitializing = null
-    throw err
   })
 
   return paddleOcrInitializing

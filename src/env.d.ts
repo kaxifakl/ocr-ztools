@@ -13,6 +13,7 @@ interface Services {
   writeImageFile: (base64Url: string) => string | undefined
   readFileAsBase64: (filePath: string) => string
   readFileAsRawBase64: (filePath: string) => string
+  fetchUrl: (url: string) => Promise<ArrayBuffer>
 }
 
 declare global {

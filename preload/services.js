@@ -1,5 +1,25 @@
 const fs = require('node:fs')
 const path = require('node:path')
+const https = require('node:https')
+const http = require('node:http')
+
+function httpGetBuffer(url) {
+  return new Promise((resolve, reject) => {
+    const mod = url.startsWith('https') ? https : http
+    mod.get(url, { timeout: 60000 }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+        return httpGetBuffer(res.headers.location).then(resolve, reject)
+      }
+      if (res.statusCode !== 200) {
+        return reject(new Error('HTTP ' + res.statusCode))
+      }
+      const chunks = []
+      res.on('data', (chunk) => chunks.push(chunk))
+      res.on('end', () => resolve(Buffer.concat(chunks)))
+      res.on('error', reject)
+    }).on('error', reject)
+  })
+}
 
 window.services = {
   readFile(file) {
@@ -40,5 +60,9 @@ window.services = {
   readFileAsRawBase64(filePath) {
     const buffer = fs.readFileSync(filePath)
     return buffer.toString('base64')
+  },
+  async fetchUrl(url) {
+    const buffer = await httpGetBuffer(url)
+    return buffer.buffer.slice(buffer.byteOffset, buffer.byteOffset + buffer.byteLength)
   }
 }
