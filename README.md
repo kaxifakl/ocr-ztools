@@ -1,42 +1,31 @@
 # ocr-ztools
 
-基于 [PaddleOCR.js](https://github.com/PaddlePaddle/PaddleOCR) 的 ZTools OCR 文字识别插件，浏览器端本地推理，无需联网。
+基于百度智能云 OCR API 的 ZTools 图片文字识别插件。
 
 ## 功能
 
-- 图片文字识别（OCR），基于 PaddleOCR PP-OCRv5 模型
-- 支持选择图片、粘贴图片、拖入图片
-- 浏览器端本地推理，基于 ONNX Runtime Web，无需联网
-- 识别结果支持复制和保存为文件
+- 支持百度通用文字识别标准版和高精度版 API
+- 通过设置弹窗选择识别服务并填写百度应用的 API Key 和 Secret Key
+- 支持中英文、英文、日语、韩语等识别语言
+- 支持选择、粘贴或拖入 JPG、JPEG、PNG、BMP 图片
+- 支持图片方向检测
+- 识别结果支持复制和保存为文本文件
+
+## 使用准备
+
+1. 在百度智能云创建并启用文字识别应用。
+2. 在插件的“设置”弹窗中填写应用的 `API Key` 和 `Secret Key`，并选择识别服务。
+3. 选择图片后点击“识别”。
+
+凭证仅保存在当前插件会话的内存中，不会写入本地存储。图片将发送到百度智能云 OCR 服务进行识别，接口权限、免费额度和计费规则以百度智能云控制台为准。
 
 ## 触发方式
 
 | 指令 | 说明 |
 |------|------|
 | `OCR` / `文字识别` | 打开 OCR 界面 |
-| 剪贴板图片 | 识别图片文字 |
-| 拖入图片文件 | 识别图片文字 |
-
-## 项目结构
-
-```
-├── plugin.json           # 插件配置
-├── preload/              # Preload 脚本
-│   ├── package.json
-│   └── services.js       # Node.js 能力（文件读写）
-├── public/
-│   └── logo.png          # 插件图标
-├── src/
-│   ├── main.ts
-│   ├── main.css
-│   ├── App.vue
-│   ├── env.d.ts
-│   └── Ocr/
-│       └── index.vue     # OCR 主界面
-├── vite.config.js
-├── tsconfig.json
-└── package.json
-```
+| 剪贴板图片 | 载入并识别图片文字 |
+| 拖入图片文件 | 载入并识别图片文字 |
 
 ## 开发
 
@@ -51,8 +40,11 @@ npm run dev
 npm run build
 ```
 
+## 打包
+
+先执行 `npm run build`，再在 ZTools 开发者工具中选择项目根目录生成安装包。根目录 `plugin.json` 的生产入口指向 `dist/index.html`；不要在未构建的情况下打包。
+
 ## 技术栈
 
 - Vue 3 + TypeScript + Vite
-- [@paddleocr/paddleocr-js](https://www.npmjs.com/package/@paddleocr/paddleocr-js) — 浏览器端 OCR SDK
-- ONNX Runtime Web — WebGPU / WASM 推理后端
+- 百度智能云通用文字识别（标准版 / 高精度版）HTTP API

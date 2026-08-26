@@ -2,10 +2,10 @@
   "$schema": "node_modules/@ztools-center/ztools-api-types/resource/ztools.schema.json",
   "name": "ocr-ztools",
   "title": "OCR 文字识别",
-  "description": "图片文字识别插件，基于 PaddleOCR ",
+  "description": "通过百度 OCR API 识别图片文字",
   "author": "kaxifakl",
   "version": "1.0.0",
-  "main": "index.html",
+  "main": "dist/index.html",
   "preload": "preload/services.js",
   "logo": "logo.png",
   "development": {

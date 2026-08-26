@@ -8,12 +8,23 @@ declare module '*.vue' {
 }
 
 interface Services {
-  readFile: (file: string) => string
   writeTextFile: (text: string) => string
-  writeImageFile: (base64Url: string) => string | undefined
   readFileAsBase64: (filePath: string) => string
-  readFileAsRawBase64: (filePath: string) => string
-  fetchUrl: (url: string) => Promise<ArrayBuffer>
+  baiduOcr: (options: BaiduOcrOptions) => Promise<BaiduOcrResponse>
+}
+
+interface BaiduOcrOptions {
+  apiKey: string
+  secretKey: string
+  image: string
+  serviceType: 'general_basic' | 'accurate_basic'
+  languageType: string
+  detectDirection: boolean
+}
+
+interface BaiduOcrResponse {
+  words: string[]
+  logId?: string
 }
 
 declare global {
